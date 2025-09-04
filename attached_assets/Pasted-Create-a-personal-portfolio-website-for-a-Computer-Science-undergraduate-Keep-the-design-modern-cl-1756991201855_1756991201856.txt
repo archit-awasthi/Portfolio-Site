@@ -1,0 +1,61 @@
+Create a personal portfolio website for a Computer Science undergraduate. Keep the design modern, clean, and minimal (use white + yellow theme accents). The site should have the following sections:
+
+1. Hero / Intro Section
+
+A welcoming header with the name: Archit Awasthi
+
+Subheading: "Aspiring Software Development Engineer | Cloud & DevOps Enthusiast"
+
+A short tagline like: "Exploring the intersection of software, cloud, and automation."
+
+2. About Me
+
+A small paragraph:
+"I’m a BTech Computer Science student passionate about software engineering, cloud computing, and DevOps practices. With hands-on experience in building projects around cloud storage, automation tools, and system management, I enjoy solving real-world problems and continuously improving my technical skills."
+
+3. Skills
+
+Show skills in a clean grid/list:
+
+Languages & Programming: Python, C, C++, Java
+
+Web & Backend: FastAPI, JavaScript, React, TypeScript
+
+Databases: MySQL, PlanetScale
+
+Cloud & DevOps: AWS, Oracle Cloud, Docker, GitHub Actions, Linux, CI/CD
+
+Tools: Git, VS Code, Figma
+
+4. Projects
+
+Showcase projects as cards with name, description, and GitHub link.
+
+SkyVault – Cloud-based File Management System
+Developed with FastAPI and MySQL for secure file uploads, downloads, and management. Integrated JWT authentication and AWS S3 for scalable cloud storage. Deployed with Docker and GitHub Actions CI/CD.
+GitHub Repo
+
+AutoDock – Automated Container Orchestration Tool
+Interactive CLI tool for managing Docker containers. Features container monitoring, cleanup, and automated workflows with GitHub Actions CI/CD.
+GitHub Repo
+
+5. Contact Me
+
+A simple contact form with fields: Name, Email, Message.
+When submitted, the form should send an email to: architawasthi.work@gmail.com
+
+Additional Instructions
+
+Keep the layout one-page scrollable.
+
+Use yellow and white theme with subtle animations (no heavy effects).
+
+Make sure it’s mobile responsive.
+
+Show my social links at the footer (LinkedIn, GitHub, Email).
+
+GitHub: https://github.com/archit-awasthi
+
+LinkedIn: https://www.linkedin.com/in/archit-awasthi
+
+Email: architawasthi.work@gmail.com
