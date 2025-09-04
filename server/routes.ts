@@ -11,27 +11,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       // Validate request body
       const validatedData = insertContactMessageSchema.parse(req.body);
-      
+
       // Store the message
       const message = await storage.createContactMessage(validatedData);
-      
+
       // Send email notification
       await sendContactEmail(validatedData);
-      
+
       res.json({ success: true, message: "Message sent successfully" });
     } catch (error) {
       console.error("Contact form error:", error);
-      
+
       if (error instanceof z.ZodError) {
-        res.status(400).json({ 
-          success: false, 
+        res.status(400).json({
+          success: false,
           message: "Invalid form data",
-          errors: error.errors 
+          errors: error.errors,
         });
       } else {
-        res.status(500).json({ 
-          success: false, 
-          message: "Failed to send message" 
+        res.status(500).json({
+          success: false,
+          message: "Failed to send message",
         });
       }
     }
@@ -41,32 +41,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
   return httpServer;
 }
 
-async function sendContactEmail(data: { name: string; email: string; message: string }) {
+async function sendContactEmail(data: {
+  name: string;
+  email: string;
+  message: string;
+}) {
   try {
     // Create transporter using environment variables or Gmail defaults
-    const transporter = nodemailer.createTransporter({
-      service: 'gmail',
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
       auth: {
-        user: process.env.EMAIL_USER || process.env.GMAIL_USER || "your.email@gmail.com",
-        pass: process.env.EMAIL_PASS || process.env.GMAIL_PASS || "your-app-password"
-      }
+        user:
+          process.env.EMAIL_USER ||
+          process.env.GMAIL_USER ||
+          "your.email@gmail.com",
+        pass:
+          process.env.EMAIL_PASS ||
+          process.env.GMAIL_PASS ||
+          "your-app-password",
+      },
     });
 
     // Email to Archit
     const mailOptions = {
-      from: process.env.EMAIL_USER || process.env.GMAIL_USER || "your.email@gmail.com",
-      to: "architawasthi.work@gmail.com",
+      from:
+        process.env.EMAIL_USER ||
+        process.env.GMAIL_USER ||
+        "your.email@gmail.com",
+      to: "architawasthims7@gmail.com",
       subject: `Portfolio Contact from ${data.name}`,
       html: `
         <h2>New Contact Form Submission</h2>
         <p><strong>Name:</strong> ${data.name}</p>
         <p><strong>Email:</strong> ${data.email}</p>
         <p><strong>Message:</strong></p>
-        <p>${data.message.replace(/\n/g, '<br>')}</p>
+        <p>${data.message.replace(/\n/g, "<br>")}</p>
         <hr>
         <p>Sent from your portfolio website</p>
       `,
-      replyTo: data.email
+      replyTo: data.email,
     };
 
     await transporter.sendMail(mailOptions);
