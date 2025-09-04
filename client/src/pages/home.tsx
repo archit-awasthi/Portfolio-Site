@@ -190,7 +190,7 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section id="home" className="hero-bg min-h-screen flex items-center justify-center relative">
+      <section id="home" className="min-h-screen flex items-center justify-center relative">
         <div className="text-center z-10 px-4 sm:px-6 lg:px-8 fade-in">
           <motion.h1 
             className="text-4xl sm:text-6xl lg:text-7xl font-bold mb-6 glow-text"
